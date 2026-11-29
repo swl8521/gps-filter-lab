@@ -13,7 +13,7 @@ export function detectSpeedOutliers(
   type: "raw" | "filtered",
   threshold: number
 ): GpsSpeedOutlier[] {
-  const outliterResult: GpsSpeedOutlier[] = [];
+  const outlierResult: GpsSpeedOutlier[] = [];
 
   for (let i = 1; i < points.length; i++) {
     const prevPoint = points[i - 1];
@@ -23,7 +23,7 @@ export function detectSpeedOutliers(
     if (gpsSpeed === null) continue;
 
     if (gpsSpeed > threshold) {
-      outliterResult.push({
+      outlierResult.push({
         sequence: currPoint.sequence,
         recordedAt: currPoint.recordedAt,
         speed: gpsSpeed,
@@ -32,5 +32,5 @@ export function detectSpeedOutliers(
     }
   }
 
-  return outliterResult;
+  return outlierResult;
 }
